@@ -184,6 +184,40 @@
 .vc-up-note { font-size: var(--fs-s); color: var(--ink-2); margin: 0; }
 .vc-up-more { margin: var(--s6) 0 0; padding-top: var(--s4); border-top: 1px solid var(--line); font-size: var(--fs-s); color: var(--ink-2); }
 .vc-up-more a { margin: 0 4px; }
+
+/* 合作邀請 */
+.vc-hero-partner { margin: var(--s4) 0 0; }
+.vc-hero-partner a { font-weight: 700; color: #A4481F; }
+.vc-partner { padding: var(--s8) 0; scroll-margin-top: calc(var(--header-h) + 8px); }
+.vc-partner-k { margin: 0 0 var(--s2); font-size: 13px; letter-spacing: .14em; color: #A4481F; font-weight: 700; }
+.vc-partner-h { font-size: var(--fs-2xl); margin: 0 0 var(--s3); }
+.vc-partner-lead { font-size: var(--fs-l); line-height: 1.85; max-width: 40em; margin: 0 0 var(--s6); color: var(--ink-2); }
+.vc-partner-cards { list-style: none; padding: 0; margin: 0 0 var(--s7); display: grid; gap: var(--s4); }
+@media (min-width: 820px) { .vc-partner-cards { grid-template-columns: repeat(3, 1fr); } }
+.vc-partner-cards > li { padding: var(--s5); border-radius: 12px; background: #fff; border: 1px solid var(--line); }
+.vc-partner-cards h3 { font-size: var(--fs-l); margin: 0 0 var(--s3); }
+.vc-partner-cards ul { margin: 0; padding-left: 1.2em; line-height: 1.85; color: var(--ink-2); }
+.vc-partner-grid { display: grid; gap: var(--s6); align-items: start; }
+@media (min-width: 900px) { .vc-partner-grid { grid-template-columns: 1fr 280px; gap: var(--s7); } }
+.vc-partner-form { display: grid; gap: var(--s4); padding: clamp(18px, 3vw, 32px); border-radius: 14px; background: #FFF9F3; border: 1px solid #F0D9C4; }
+.vc-partner-form-h { font-size: var(--fs-l); margin: 0; }
+.vc-partner-form .req { font-size: 12px; color: #A4481F; font-weight: 700; margin-left: 4px; }
+.vc-pf-who { border: 0; padding: 0; margin: 0; display: flex; flex-wrap: wrap; gap: 8px; }
+.vc-pf-who legend { font-weight: 700; font-size: var(--fs-s); margin-bottom: 8px; width: 100%; }
+.vc-pf-who label { display: inline-flex; align-items: center; gap: 6px; min-height: 44px; padding: 0 14px; border: 1px solid var(--line); border-radius: 999px; background: #fff; cursor: pointer; }
+.vc-pf-who label:has(input:checked) { border-color: #A4481F; box-shadow: 0 0 0 2px rgba(164, 72, 31, .2); }
+.vc-pf-who input { accent-color: #A4481F; width: 18px; height: 18px; min-height: 0; margin: 0; padding: 0; flex: none; }
+.vc-pf-who label { white-space: nowrap; font-weight: 400; }
+.vc-pf-who[aria-invalid="true"] label { border-color: #B3261E; }
+.vc-partner-form .vc-row { display: grid; gap: 6px; }
+.vc-partner-form .vc-row label { font-weight: 700; font-size: var(--fs-s); }
+.vc-partner-form input:not([type=radio]), .vc-partner-form textarea { font: inherit; font-size: 16px; padding: 12px; border: 1px solid #CFC3B0; border-radius: 8px; background: #fff; width: 100%; box-sizing: border-box; }
+.vc-partner-form [aria-invalid="true"] { border-color: #B3261E; }
+.vc-partner-form .btn { justify-self: start; }
+.vc-partner-contact { padding: var(--s5); border-radius: 12px; border: 1px solid var(--line); background: #fff; }
+.vc-partner-contact h3 { font-size: var(--fs-l); margin: 0 0 var(--s3); }
+.vc-partner-contact p { margin: 0 0 var(--s3); }
+.vc-pc-note { font-size: var(--fs-s); color: var(--ink-2); }
 </style>
 </head>
 <body class="">
@@ -205,6 +239,7 @@
     <div class="wrap">
       <h1 id="vc-title" class="vc-title">創意大小聲</h1>
       <p class="vc-lead">創意出版社的活動平台。從閱讀延伸到生活，讓大朋友、小朋友都能一起參與、一起發聲。每一場活動，都會在這裡公布，也在這裡留下回憶。</p>
+      <p class="vc-hero-partner"><a href="#partner" data-track="section_expand" data-label="voices_partner_hero">歡迎個人、店家與廠商一起合作 →</a></p>
     </div>
   </section>
 
@@ -313,10 +348,50 @@
           </div>
         </details>
       </article>
-      <p class="vc-up-more">想知道之後的活動？<a href="../#nl-title" data-track="section_expand" data-label="voices_newsletter">訂閱電子報</a>｜有好玩的點子？<a href="../contact/" data-track="section_expand" data-label="voices_idea">告訴我們</a></p>
+      <p class="vc-up-more">想知道之後的活動？<a href="../#nl-title" data-track="section_expand" data-label="voices_newsletter">訂閱電子報</a>｜想一起辦活動？<a href="#partner" data-track="section_expand" data-label="voices_idea">歡迎合作</a></p>
     </div>
   </section>
 
+  <section class="vc-partner" id="partner" aria-labelledby="vc-partner-t">
+    <div class="wrap">
+      <p class="vc-partner-k">合作邀請</p>
+      <h2 id="vc-partner-t" class="vc-partner-h">一起讓「創意大小聲」更大聲</h2>
+      <p class="vc-partner-lead">創意大小聲歡迎個人、店家與廠商一起合作。你有專長想分享、有空間可以提供，或想讓品牌走進社區，都可以和我們聊聊。萬聖節踩街時，附近街區的店家熱情參與，一起把歡樂帶進了街道。下一場，也許就從你開始。</p>
+      <ul class="vc-partner-cards" role="list">
+        <li><h3>個人合作</h3><ul><li>有專長，想帶一場活動（手作、說故事、音樂、運動……）</li><li>想擔任活動志工</li><li>有好點子，想一起實現</li></ul></li>
+        <li><h3>店家合作</h3><ul><li>讓活動路線經過你的店，和大家一起互動</li><li>提供活動場地</li><li>為參加者準備小驚喜</li></ul></li>
+        <li><h3>廠商與品牌</h3><ul><li>贊助活動物資或獎品</li><li>共同主辦主題活動</li><li>員工與家庭的親子活動</li></ul></li>
+      </ul>
+      <div class="vc-partner-grid">
+        <form class="vc-partner-form" data-vc-partner novalidate>
+          <h3 class="vc-partner-form-h">留下合作想法，我們會與您聯繫</h3>
+          <label class="vc-hp" aria-hidden="true">請勿填寫此欄<input name="website" tabindex="-1" autocomplete="off"></label>
+          <fieldset class="vc-pf-who">
+            <legend>您是 <span class="req">必填</span></legend>
+            <label><input type="radio" name="who" value="個人" required> 個人</label>
+            <label><input type="radio" name="who" value="店家"> 店家</label>
+            <label><input type="radio" name="who" value="廠商或品牌"> 廠商或品牌</label>
+            <label><input type="radio" name="who" value="學校或團體"> 學校或團體</label>
+          </fieldset>
+          <div class="vc-row"><label for="pf-name">稱呼或單位名稱 <span class="req">必填</span></label><input id="pf-name" name="name" autocomplete="organization" required></div>
+          <div class="vc-two">
+            <div class="vc-row"><label for="pf-phone">聯絡電話 <span class="req">必填</span></label><input id="pf-phone" name="phone" type="tel" inputmode="tel" autocomplete="tel" required></div>
+            <div class="vc-row"><label for="pf-email">Email（選填）</label><input id="pf-email" name="email" type="email" autocomplete="email"></div>
+          </div>
+          <div class="vc-row"><label for="pf-idea">想怎麼合作？ <span class="req">必填</span></label><textarea id="pf-idea" name="idea" rows="4" placeholder="例如：我是復興北路上的咖啡店，想讓下一場活動經過店裡；或：我會教兒童手作，想帶一場活動" required></textarea></div>
+          <p class="vc-privacy">您的資料只用於合作聯繫，詳見<a href="../privacy/">隱私權政策</a>。</p>
+          <button type="submit" class="btn btn-primary">送出合作想法</button>
+          <p class="vc-status" data-pf-status role="status"></p>
+        </form>
+        <aside class="vc-partner-contact" aria-label="其他聯絡方式">
+          <h3>想直接聊聊？</h3>
+          <p><a class="btn btn-quiet" href="tel:0277012846" data-track="tel_click" data-label="voices_partner">來電 (02) 7701-2846</a></p>
+          <p><a href="mailto:createbook.press@gmail.com?subject=%E5%89%B5%E6%84%8F%E5%A4%A7%E5%B0%8F%E8%81%B2%E5%90%88%E4%BD%9C" data-track="email_click" data-label="voices_partner">createbook.press@gmail.com</a></p>
+          <p class="vc-pc-note">週二至週四 09:00–17:00<br>週一、週五 13:00–17:00</p>
+        </aside>
+      </div>
+    </div>
+  </section>
   <dialog class="vc-lightbox" aria-label="活動照片">
     <figure><img alt=""><figcaption></figcaption></figure>
     <button type="button" class="vc-lb-close" aria-label="關閉">×</button>
@@ -484,6 +559,30 @@
       document.getElementById('hw26-voice').scrollIntoView({ behavior: 'smooth', block: 'start' });
       setTimeout(function () { play(box); }, 450);
     });
+  });
+})();
+</script>
+<script>
+/* 創意大小聲：合作邀請表單（送到試算表「聯絡訊息」，並寄通知信） */
+(function () {
+  var f = document.querySelector('[data-vc-partner]'); if (!f) return;
+  var ENDPOINT = 'https://script.google.com/macros/s/AKfycbxk4QP9hdjztKkFeCckc923b9QIYagXWWJ8spREGABYONRXWpbygn2WQc6fpiuPR2Ex/exec';
+  var PAGE_T = Date.now(), st = f.querySelector('[data-pf-status]'), btn = f.querySelector('button[type=submit]');
+  f.addEventListener('submit', function (e) {
+    e.preventDefault();
+    if (f.website.value) return;
+    var bad = [], who = f.querySelector('input[name=who]:checked');
+    f.querySelector('.vc-pf-who').setAttribute('aria-invalid', who ? 'false' : 'true'); if (!who) bad.push('身分');
+    [['name', '稱呼或單位名稱'], ['phone', '電話'], ['idea', '合作想法']].forEach(function (x) { var ok = f[x[0]].value.trim().length > 0; f[x[0]].setAttribute('aria-invalid', ok ? 'false' : 'true'); if (!ok) bad.push(x[1]); });
+    var em = f.email.value.trim(), emOk = !em || /^[^@\s]+@[^@\s]+\.[^@\s]+$/.test(em); f.email.setAttribute('aria-invalid', emOk ? 'false' : 'true'); if (!emOk) bad.push('Email 格式');
+    if (bad.length) { st.className = 'vc-status is-err'; st.textContent = '請確認：' + bad.join('、'); return; }
+    var payload = { type: 'contact', topic: '創意大小聲合作｜' + who.value, name: f.name.value.trim(), phone: f.phone.value.trim(), email: em,
+      message: '身分：' + who.value + '\n合作想法：\n' + f.idea.value.trim(), page: location.pathname, date: new Date().toISOString() };
+    payload._v = 'cp1'; payload._t = Date.now() - PAGE_T;   // 版本碼與停留時間（Google 小程式的防垃圾檢查需要）
+    btn.disabled = true; st.className = 'vc-status'; st.textContent = '送出中…';
+    fetch(ENDPOINT, { method: 'POST', mode: 'no-cors', headers: { 'Content-Type': 'text/plain;charset=utf-8' }, body: JSON.stringify(payload) })
+      .then(function () { st.className = 'vc-status is-ok'; st.textContent = '謝謝您的合作想法！我們收到後會盡快與您聯繫。'; f.reset(); btn.disabled = false; if (window.gtag) gtag('event', 'partner_inquiry', { label: who.value }); })
+      .catch(function () { st.className = 'vc-status is-err'; st.textContent = '送出失敗，請稍後再試，或來電 (02) 7701-2846。'; btn.disabled = false; });
   });
 })();
 </script>
