@@ -1,0 +1,21 @@
+/* Podcast 收聽卡片（創意出版社） */
+.pod-sec { scroll-margin-top: calc(var(--header-h, 68px) + 12px); }
+.pod-intro { color: var(--ink-2); line-height: 1.8; margin: 0 0 var(--s4, 16px); }
+.pod-list { display: grid; gap: var(--s3, 12px); }
+@media (min-width: 900px) { .pod-list:has(> .pod-card:nth-child(2)) { grid-template-columns: 1fr 1fr; } }
+.pod-card { display: flex; gap: 14px; align-items: flex-start; padding: 16px 18px; border: 1px solid var(--line, #E3DACB); border-radius: 12px; background: #fff; color: var(--ink, #2A2622); text-decoration: none; transition: border-color .2s, box-shadow .2s, transform .2s; }
+.pod-card:hover { border-color: var(--gold, #BA7517); box-shadow: 0 10px 24px -18px rgba(42,38,34,.45); transform: translateY(-1px); }
+.pod-card:focus-visible { outline: 3px solid var(--gold, #BA7517); outline-offset: 2px; }
+.pod-ico { flex: none; display: grid; place-items: center; width: 44px; height: 44px; border-radius: 50%; background: #F6EBD9; font-size: 22px; }
+.pod-body { display: grid; gap: 4px; min-width: 0; }
+.pod-show { font-size: 13px; color: var(--gold-ink, #8A5410); font-weight: 700; }
+.pod-title { font-family: var(--serif, serif); font-size: 17px; line-height: 1.5; }
+.pod-who { font-size: 13px; color: var(--ink-2, #5E574E); }
+.pod-desc { font-size: 15px; line-height: 1.8; color: var(--ink-2, #5E574E); }
+.pod-go { margin-top: 2px; font-size: 14px; font-weight: 700; color: #A4481F; }
+.pod-compact { padding: 12px 14px; }
+.pod-compact .pod-ico { width: 36px; height: 36px; font-size: 18px; }
+.pod-compact .pod-title { font-size: 15px; }
+.pod-kicker { margin: 0 0 8px; font-size: 13px; letter-spacing: .12em; font-weight: 700; color: #A4481F; }
+.pod-inline { margin: var(--s6, 32px) 0 0; }
+.pod-inline h4 { font-size: var(--fs-l, 1.25rem); margin: 0 0 var(--s3, 12px); }
