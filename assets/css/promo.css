@@ -1,0 +1,19 @@
+/* =========================================================
+   限時活動（目前：聖誕夢想限定款，至 2026/12/31）
+   到期後由 assets/js/promo.js 自動隱藏 [data-promo] 區塊與頂部橫幅
+   ========================================================= */
+.promo-banner { background: linear-gradient(90deg, #1E2A4F 0%, #2C3D6B 55%, #1E2A4F 100%); color: #FAF6EE; }
+.promo-banner a { color: #F3CF83; }
+.promo-banner .banner-close { color: #FAF6EE; }
+
+.promo-card { display: grid; grid-template-columns: 96px 1fr; gap: var(--s4); align-items: center; margin: var(--s5) 0; padding: var(--s4); border-radius: 10px; background: linear-gradient(135deg, #1E2A4F 0%, #33467A 100%); color: #FAF6EE; text-decoration: none; box-shadow: 0 10px 28px rgba(30, 42, 79, .18); }
+.promo-card:hover { text-decoration: none; transform: translateY(-1px); }
+.promo-card img { width: 96px; height: auto; border-radius: 6px; }
+.promo-card-tag { display: inline-block; margin: 0 0 4px; padding: 1px 10px; border-radius: 999px; background: #B22228; color: #fff; font-size: 12px; font-weight: 700; letter-spacing: .06em; }
+.promo-card strong { display: block; font-family: var(--serif); font-size: clamp(18px, 4.2vw, 22px); line-height: 1.45; color: #FAF6EE; }
+.promo-card-desc { display: block; margin-top: 2px; font-size: var(--fs-s); line-height: 1.7; color: #E3E7F2; }
+.promo-card-go { display: inline-block; margin-top: 6px; font-weight: 700; color: #F3CF83; }
+.promo-card-price { color: #F3CF83; font-weight: 700; }
+.wrap > .promo-card, .promo-card.is-wide { max-width: 760px; }
+@media (min-width: 720px) { .promo-card { grid-template-columns: 120px 1fr; padding: var(--s5); } .promo-card img { width: 120px; } }
+.promo-card.is-sold { filter: grayscale(.4); }
