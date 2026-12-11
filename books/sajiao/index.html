@@ -67,6 +67,11 @@
 .sj-faq details{border-bottom:1px solid var(--line);padding:var(--s2) 0}
 .sj-faq summary{cursor:pointer;font-weight:700;min-height:44px;display:flex;align-items:center}
 .sj-faq p{margin:var(--s2) 0 var(--s3);color:var(--ink-2);line-height:1.9}
+.tq-friend{margin:0 0 var(--s4);padding:10px 14px;border-radius:8px;background:#FFF3C9;border:1px solid #F0D68A;font-weight:700;color:#5A3A0A}
+.tq-share{margin:var(--s4) 0 0;padding:var(--s4);border-radius:10px;background:#F1FBF4;border:1px solid #BFE8CC;text-align:center}
+.tq-share-t{margin:0 0 var(--s3);font-weight:700;color:var(--ink)}
+.tq-share-btns{display:flex;flex-wrap:wrap;justify-content:center;gap:10px}
+.tq-more{min-height:44px;padding:0 18px;border-radius:999px;border:1px solid #9ACFAE;background:#fff;color:#06703A;font-weight:700;font-size:var(--fs-s);cursor:pointer}
 </style>
 </head>
 <body class="has-sticky">
@@ -144,10 +149,12 @@
     <script type="application/json" data-tq-results>{"myth":{"title":"壓抑與迷思型","d":"你可能受過去成長環境的打壓，或負面觀念的影響。","fix":"撒嬌是純粹善意的流露，目的是雙贏、讓彼此開心；越是敞開，越舒服。"},"rusty":{"title":"生疏與尷尬型","d":"你不是不想，而是太久沒練習，動作才會生硬。","fix":"才華是練出來的！只要咬牙多練，連「有意識的尷尬」本身，都能變成一種可愛。"}}</script>
     <h2 id="sajiao-quiz-t">測測你的人際心牆與撒嬌障礙</h2>
     <p class="lp-intro">兩個生活情境，選最接近你的反應。</p>
+    <p class="tq-friend" data-tq-friend hidden></p>
     <ol class="quiz-list"><li class="quiz-q"><fieldset><legend>面對嚴肅的場合或主管時，你通常會？</legend>
       <div class="quiz-opts"><button type="button" class="quiz-opt" data-v="myth" aria-pressed="false"><span class="quiz-key">A</span>板著臉正經應對，事後覺得壓力超大。</button><button type="button" class="quiz-opt" data-v="" aria-pressed="false"><span class="quiz-key">B</span>展現可愛與幽默，化解緊繃的氣氛。</button></div></fieldset></li><li class="quiz-q"><fieldset><legend>想到要向另一半或朋友撒嬌時，你心裡的障礙是？</legend>
       <div class="quiz-opts"><button type="button" class="quiz-opt" data-v="myth" aria-pressed="false"><span class="quiz-key">A</span>「這樣會不會太三八、沒尊嚴，或低人一等？」</button><button type="button" class="quiz-opt" data-v="rusty" aria-pressed="false"><span class="quiz-key">B</span>「想表達，卻不知道動作表情怎麼做才自然，好尷尬！」</button></div></fieldset></li></ol>
     <div class="dc-result" data-tq-result aria-live="polite" hidden></div>
+    <div class="tq-share" data-tq-share hidden><p class="tq-share-t">把結果傳給朋友，看看誰最不敢撒嬌 😆</p><div class="tq-share-btns"><a class="line-btn" href="#" target="_blank" rel="noopener" data-tq-line data-track="share_line">用 LINE 傳給朋友</a><button type="button" class="tq-more" data-tq-copy>複製連結</button></div></div>
   <p class="lp-mini-cta" hidden><span>想看完整的方法與故事？</span><a class="mini-series" href="#series-t">或看三本一起讀 NT$1,000</a><a class="btn btn-primary" href="../../order/?add=sajiao" data-track="add_to_order" data-book="sajiao">我想讀這本</a></p></section>
     <section class="author-story" aria-labelledby="why-t">
       <p class="story-kicker">作者的故事</p>
@@ -295,6 +302,46 @@
   <span class="sticky-title">如何撒嬌<span class="sticky-price">NT$450</span></span>
   <a class="btn btn-primary" href="../../order/?add=sajiao" data-track="add_to_order" data-book="sajiao">我想讀這一本</a>
 </div>
+<script>
+/* 撒嬌測驗：結果出來後，一鍵分享到 LINE；朋友點進來會看到「換你測測看」 */
+(function () {
+  var box = document.querySelector('#sajiao-quiz'); if (!box) return;
+  var res = JSON.parse(box.querySelector('[data-tq-results]').textContent);
+  var out = box.querySelector('[data-tq-result]'), share = box.querySelector('[data-tq-share]');
+  var line = share.querySelector('[data-tq-line]'), copy = share.querySelector('[data-tq-copy]');
+  var EMO = { myth: '😳', rusty: '🙈' };
+  var SUB = { myth: '原來我一直覺得撒嬌很丟臉、低人一等…', rusty: '想撒嬌，卻不知道動作表情怎麼做才自然…' };
+  var BASE = 'https://books.hellenchentruegroup.com/books/sajiao/r/';
+  var url = '';
+  // 朋友從分享連結進來
+  var m = location.search.match(/[?&]r=(myth|rusty)/);
+  if (m && res[m[1]]) {
+    var fr = box.querySelector('[data-tq-friend]');
+    fr.textContent = '你的朋友測出來是「' + res[m[1]].title + '」' + EMO[m[1]] + '，換你測測看，你是哪一型？';
+    fr.hidden = false;
+    if (window.trackEvent) window.trackEvent('quiz_from_share', { q: m[1] });
+  }
+  new MutationObserver(function () {
+    if (out.hidden) return;
+    var t = (out.querySelector('.dc-title') || {}).textContent, key = null;
+    Object.keys(res).forEach(function (k) { if (res[k].title === t) key = k; });
+    if (!key) return;
+    url = BASE + key + '/?utm_source=line&utm_medium=share&utm_campaign=sajiao_quiz';
+    var text = '我測出來是「' + res[key].title + '」' + EMO[key] + '\n' + SUB[key] + '\n你呢？30 秒測測你的撒嬌障礙👇';
+    line.href = 'https://social-plugins.line.me/lineit/share?url=' + encodeURIComponent(url) + '&text=' + encodeURIComponent(text);
+    line.dataset.q = 'quiz_' + key;
+    copy.dataset.q = key;
+    share.hidden = false;
+  }).observe(out, { attributes: true, childList: true });
+  copy.addEventListener('click', function () {
+    var u = url.replace('utm_source=line', 'utm_source=copy');
+    var done = function () { var o = copy.textContent; copy.textContent = '已複製連結'; setTimeout(function () { copy.textContent = o; }, 1600); };
+    if (navigator.clipboard) navigator.clipboard.writeText(u).then(done, function () { prompt('複製這個連結：', u); });
+    else prompt('複製這個連結：', u);
+    if (window.trackEvent) window.trackEvent('share_copy', { q: 'quiz_' + copy.dataset.q });
+  });
+})();
+</script>
 </main>
 <footer class="site-footer">
   <div class="wrap footer-grid">
