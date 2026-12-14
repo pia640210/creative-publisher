@@ -36,10 +36,10 @@
 <meta property="og:type" content="website">
 <meta property="og:site_name" content="創意出版社">
 <meta property="og:title" content="徵文｜有件事我想做很久了，這次想大聲說出來！｜創意大小聲">
-<meta property="og:description" content="創意大小聲徵文：有件事我想做很久了，這次想大聲說出來！如果不用考慮現實，你最想過什麼樣的生活？不管多任性、多奇怪，都歡迎說出來。也可以看感恩節、萬聖節的活動回顧。">
+<meta property="og:description" content="創意大小聲徵文：有件事我想做很久了，這次想大聲說出來！如果不用考慮現實，你最想過什麼樣的生活？入選送《夢想與妄想》＋品書時間 3 場，價值 NT$1,280。">
 <meta property="og:url" content="https://books.hellenchentruegroup.com/voices/">
 <!-- 分享縮圖：每次換新活動，請換成新的圖檔名稱（例如 voices-活動名稱-年份.jpg），LINE、Facebook 才會更新縮圖 -->
-<meta property="og:image" content="https://books.hellenchentruegroup.com/assets/og/voices-dream-call-2026.jpg">
+<meta property="og:image" content="https://books.hellenchentruegroup.com/assets/og/voices-dream-call-2026b.jpg">
 <meta property="og:image:alt" content="創意大小聲徵文：有件事我想做很久了，這次想大聲說出來！">
 <meta property="og:image:width" content="1200">
 <meta property="og:image:height" content="630">
@@ -174,6 +174,14 @@
 .vc-call-copy { position: relative; max-width: 36em; }
 .vc-call-copy p { font-size: var(--fs-l); line-height: 1.95; color: var(--ink-2); margin: 0 0 var(--s3); }
 .vc-call-q { position: relative; display: inline-flex; gap: 10px; align-items: flex-start; margin: var(--s4) 0 var(--s5); padding: 14px 20px; border-radius: 18px 18px 18px 4px; background: #2A2622; color: #FFF3DC; font-family: var(--serif); font-size: clamp(19px, 4.4vw, 25px); line-height: 1.55; font-weight: 700; }
+.vc-prize { position: relative; display: grid; grid-template-columns: 72px 1fr; gap: 16px; align-items: center; max-width: 560px; margin: 0 0 var(--s5); padding: 14px 18px; border-radius: 14px; background: #fff; border: 2px solid #F2B35C; box-shadow: 0 6px 18px rgba(194, 65, 12, .10); }
+.vc-prize img { width: 72px; height: auto; border-radius: 3px; box-shadow: 0 3px 8px rgba(0, 0, 0, .15); }
+.vc-prize p { margin: 0; }
+.vc-prize-k { font-size: 13px; font-weight: 700; letter-spacing: .1em; color: #C2410C; }
+.vc-prize-t { font-family: var(--serif); font-weight: 700; font-size: clamp(18px, 4.2vw, 22px); line-height: 1.5; color: #2A2622; }
+.vc-prize-v { font-size: var(--fs-s); color: var(--ink-2); line-height: 1.6; }
+.vc-prize-v strong { font-size: 1.35em; color: #C2410C; margin-right: 4px; }
+.vc-prize-v span { display: inline-block; }
 .vc-call-steps { position: relative; list-style: none; counter-reset: st; display: grid; gap: var(--s3); padding: 0; margin: 0 0 var(--s5); }
 @media (min-width: 760px) { .vc-call-steps { grid-template-columns: repeat(3, 1fr); } }
 .vc-call-steps li { counter-increment: st; padding: 14px 16px 14px 56px; position: relative; background: rgba(255, 255, 255, .75); border-radius: 12px; line-height: 1.7; color: var(--ink-2); font-size: var(--fs-s); }
@@ -293,7 +301,7 @@
     <div class="wrap">
       <h1 id="vc-title" class="vc-title">創意大小聲</h1>
       <p class="vc-lead">創意出版社的活動平台。從閱讀延伸到生活，讓大朋友、小朋友都能一起參與、一起發聲。每一場活動，都會在這裡公布，也在這裡留下回憶。</p>
-      <p class="vc-hero-call"><a href="#dream" data-track="section_expand" data-label="dream_hero">📣 徵文進行中：有件事我想做很久了，這次想大聲說出來！</a></p>
+      <p class="vc-hero-call"><a href="#dream" data-track="section_expand" data-label="dream_hero">📣 徵文進行中：有件事我想做很久了，這次想大聲說出來！入選送價值 NT$1,280 好禮</a></p>
       <p class="vc-hero-pod"><a href="#hw26-podcast" data-track="section_expand" data-label="voices_podcast_hero">🎧 聽總編輯 Pia 與店長 Jenny 聊創意大小聲</a></p>
       <p class="vc-hero-partner"><a href="#partner" data-track="section_expand" data-label="voices_partner_hero">歡迎個人、店家與廠商一起合作 →</a></p>
     </div>
@@ -314,10 +322,18 @@
           <p>不管多任性、多奇怪，甚至有點異想天開，都歡迎說出來！</p>
         </div>
         <p class="vc-call-q"><span aria-hidden="true">📣</span>如果不用考慮現實，你最想過什麼樣的生活？</p>
+        <div class="vc-prize">
+          <img src="../assets/img/books/dream-or-delusion.webp" alt="《夢想與妄想》書封" width="300" height="400" loading="lazy" decoding="async">
+          <div>
+            <p class="vc-prize-k">🎁 入選獎品</p>
+            <p class="vc-prize-t">《夢想與妄想》＋品書時間 3 場</p>
+            <p class="vc-prize-v">價值 <strong>NT$1,280</strong><span>（書 NT$380＋品書時間 3 場 NT$900）</span></p>
+          </div>
+        </div>
         <ol class="vc-call-steps">
           <li><b>寫下來</b>幾句話就可以，不用文筆好，說真心話最好。</li>
           <li><b>送出</b>填個署名（可以用暱稱），按下「大聲說出來」。</li>
-          <li><b>被看見</b>編輯精選後，會刊登在這一頁的「大家的大聲說」。</li>
+          <li><b>被看見</b>編輯精選後，會刊登在這一頁的「大家的大聲說」，入選者獲得獎品。</li>
         </ol>
         <p class="vc-call-go"><a class="btn btn-primary" href="#dream-form" data-track="section_expand" data-label="dream_write">我要大聲說</a><a class="line-btn" href="https://social-plugins.line.me/lineit/share?url=https%3A%2F%2Fbooks.hellenchentruegroup.com%2Fvoices%2F%3Futm_source%3Dline%26utm_medium%3Dshare%26utm_campaign%3Ddream_call%23dream&amp;text=%E5%A6%82%E6%9E%9C%E4%B8%8D%E7%94%A8%E8%80%83%E6%85%AE%E7%8F%BE%E5%AF%A6%EF%BC%8C%E4%BD%A0%E6%9C%80%E6%83%B3%E9%81%8E%E4%BB%80%E9%BA%BC%E6%A8%A3%E7%9A%84%E7%94%9F%E6%B4%BB%EF%BC%9F%E4%BE%86%E3%80%8C%E5%89%B5%E6%84%8F%E5%A4%A7%E5%B0%8F%E8%81%B2%E3%80%8D%E5%A4%A7%E8%81%B2%E8%AA%AA%E5%87%BA%E4%BE%86%EF%BC%81" target="_blank" rel="noopener" data-track="share_line" data-label="dream_call">傳給也有夢想的朋友</a></p>
       </div>
@@ -331,10 +347,10 @@
             <p class="vc-count" aria-live="polite"><span data-dr-count>0</span> / 800 字</p></div>
           <div class="vc-two">
             <div class="vc-row"><label for="dr-name">署名 <span class="req">必填</span></label><input id="dr-name" name="name" maxlength="20" placeholder="刊登時顯示，可以用暱稱" required></div>
-            <div class="vc-row"><label for="dr-email">Email（選填）</label><input id="dr-email" name="email" type="email" autocomplete="email" placeholder="刊登時通知你"></div>
+            <div class="vc-row"><label for="dr-email">Email（選填）</label><input id="dr-email" name="email" type="email" autocomplete="email" placeholder="入選時通知你領獎"></div>
           </div>
           <label class="vc-agree"><input type="checkbox" name="agree" required> 我同意創意出版社將這篇文字（含署名）刊登在官網與社群，編輯可能會修正錯字。</label>
-          <p class="vc-privacy">Email 只用於通知刊登，不會公開，詳見<a href="../privacy/">隱私權政策</a>。</p>
+          <p class="vc-privacy">入選時我們會用 Email 通知你領獎，沒留 Email 的話，請留意這一頁的公布。Email 只用於通知刊登與領獎，不會公開，詳見<a href="../privacy/">隱私權政策</a>。</p>
           <button type="submit" class="btn btn-primary">📣 大聲說出來</button>
           <p class="vc-status" data-dr-status role="status"></p>
         </form>
